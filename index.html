@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Project</title>
+
+  <style>
+    /* ==============================
+       RESET: Remove default spacing
+       ============================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ==============================
+       BODY: Page background & font
+       ============================== */
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      color: #1f2933;
+      background: radial-gradient(circle at top left, #e0f2fe, #f9fafb);
+      padding: 1.5rem;
+    }
+
+    /* ==============================
+       PAGE WRAPPER: White card in center
+       ============================== */
+    .page-wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffffcc;
+      backdrop-filter: blur(6px);
+      border-radius: 1rem;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.15);
+      padding: 2.5rem 2rem;
+    }
+
+    /* ==============================
+       H1: Big title with rainbow effect
+       ============================== */
+    h1 {
+      font-size: clamp(2rem, 3vw + 1rem, 2.8rem);
+      text-align: center;
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 6px;
+      color: #0f172a;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* ==============================
+       H2: Section headings with blue underline
+       ============================== */
+    h2 {
+      font-size: clamp(1.35rem, 1.2vw + 1rem, 1.7rem);
+      margin-top: 1.75rem;
+      margin-bottom: 0.75rem;
+      text-transform: capitalize;
+      position: relative;
+      color: #111827;
+    }
+
+    h2::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.35rem;
+      width: 56px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #0ea5e9);
+    }
+
+    /* ==============================
+       PARAGRAPH: Normal text styling
+       ============================== */
+    p {
+      text-align: justify;
+      font-size: 0.98rem;
+      color: #374151;
+      margin-top: 0.25rem;
+    }
+
+    p + p {
+      margin-top: 1rem;
+    }
+
+    b {
+      color: #111827;
+    }
+
+    /* ==============================
+       MARK: Highlighted text (blue pill)
+       ============================== */
+    mark {
+      background: #dbeafe;
+      color: #1d4ed8;
+      padding: 0.1rem 0.25rem;
+      border-radius: 999px;
+    }
+
+    /* ==============================
+       RAINBOW ANIMATION: For the H1 title
+       ============================== */
+    .rainbow-text {
+      background: linear-gradient(270deg, red, orange, yellow, green, blue, indigo, violet);
+      background-size: 400%;
+      webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: rainbowMove 6s linear infinite;
+    }
+
+    @keyframes rainbowMove {
+      0%   { background-position: 0% }
+      100% { background-position: 100% }
+    }
+
+    /* ======================================================
+       PHASE CARDS CONTAINER: Holds all 5 phase cards
+       Uses CSS Grid to show 2 cards per row on big screens
+       ====================================================== */
+    .phases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr); /* 2 columns side by side */
+      gap: 1.2rem;                            /* Space between cards */
+      margin-top: 1.5rem;
+    }
+
+    /* ======================================================
+       SINGLE PHASE CARD: White box with border & shadow
+       ====================================================== */
+    .phase-card {
+      background: #ffffff;
+      border-radius: 0.85rem;
+      border: 1.5px solid #bfdbfe;           /* Light blue border */
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.08); /* Soft shadow */
+      padding: 1.2rem 1.3rem;
+      transition: transform 0.2s, box-shadow 0.2s; /* Smooth hover effect */
+    }
+
+    /* Lift the card slightly when you hover over it */
+    .phase-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.15);
+    }
+
+    /* ======================================================
+       CARD HEADER: Colored top bar with phase number & title
+       ====================================================== */
+    .phase-card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    /* The round circle with phase number (e.g. "1") */
+    .phase-number {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9); /* Blue gradient */
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0; /* Don't let it shrink */
+    }
+
+    /* Phase title text (e.g. "Pilot Phase") */
+    .phase-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    /* ======================================================
+       YEAR BADGE: Small colored label showing the start year
+       ====================================================== */
+    .phase-year {
+      display: inline-block;
+      background: #dbeafe;                   /* Light blue background */
+      color: #1d4ed8;                        /* Dark blue text */
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;                  /* Fully rounded pill shape */
+      margin-bottom: 0.6rem;
+    }
+
+    /* ======================================================
+       CARD BODY TEXT: Description inside the card
+       ====================================================== */
+    .phase-card-body {
+      font-size: 0.92rem;
+      color: #374151;
+      line-height: 1.65;
+    }
+
+    /* ======================================================
+       LAST CARD (Phase III Extended) spans both columns
+       so it fills the full width at the bottom
+       ====================================================== */
+    .phase-card.full-width {
+      grid-column: 1 / -1; /* Stretch from column 1 to end */
+    }
+
+    /* ======================================================
+       RESPONSIVE: On small screens, show 1 card per row
+       ====================================================== */
+    @media (max-width: 640px) {
+      body {
+        padding: 1rem;
+      }
+
+      .page-wrapper {
+        padding: 1.75rem 1.25rem;
+        border-radius: 0.85rem;
+      }
+
+      /* Stack cards vertically on mobile */
+      .phases-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Remove full-width span on mobile (not needed) */
+      .phase-card.full-width {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-wrapper">
+
+    <!-- ========================
+         MAIN TITLE (Rainbow)
+         ======================== -->
+    <h1 class="rainbow-text">About Virtual Labs</h1>
+
+    <!-- ========================
+         SECTION 1: Introduction
+         ======================== -->
+    <h2>introduction of virtual labs</h2>
+    <p>
+      The Virtual Labs project is an Open Educational Resource (OER) that addresses this issue of lack of good lab
+      facilities, as well as trained teachers, by making remote experimentation possible. With the present day internet
+      and computer technologies, these limitations no longer hamper students and researchers in enhancing their skills and
+      knowledge.<br>
+      This facilitates the absorption of basic and advanced concepts through remote experimentation. Internet based
+      experimentation further permits use of resources, knowledge, software, and data available on the web, apart from
+      encouraging skilful experiments being simultaneously performed at points separated in space.<br>
+      In the Virtual Labs project, web-enabled experiments have been designed for remote operation and viewing.
+      Specifically, the Virtual Labs project provides the following:<br>
+      (a) Access to quality labs to those engineering colleges that lack these lab facilities.<br>
+      (b) Access to quality labs as a complementary facility to those colleges that already have labs<br>
+      (c) A complete Learning Management System around these labs.<br>
+      (d) Teacher-training and skill-set augmentation through workshops and on-site training.
+    </p>
+
+    <!-- ========================
+         SECTION 2: Genesis
+         ======================== -->
+    <h2>Genesis of the Virtual Labs</h2>
+    <p>
+      The Virtual Labs project was initiated to address the basic problem of lack of good lab facilities in many
+      engineering colleges. The main objectives of the Virtual Labs project are as follows: To provide remote-access to
+      labs in various disciplines of science and engineering. To cater to students at the Under-graduate (UG) level,
+      Post-graduate (PG) level as well as to research scholars. To enable the students to learn at their own pace, and
+      to arouse their curiosity. To provide a complete Learning Management System (LMS) that includes online lab-manuals,
+      web-resources, video-lectures, animated demonstrations, step-by-step procedures, sample output, self-evaluation
+      and a question bank.
+    </p>
+
+    <!-- ========================
+         SECTION 3: History
+         ======================== -->
+    <h2>History of the Virtual labs</h2>
+
+    <!-- Short intro paragraph before the cards -->
+    <p>
+      <b>The Virtual Labs project</b>, sponsored by the <b>Ministry of Education</b> (formerly known as <b>MHRD</b>)
+      was initiated in <b>April, 2009.</b> <b>IIT Delhi</b> is coordinating this project under the
+      <b>National Mission on Education through Information and Communications Technology (NMEICT)</b>, whereas other
+      India's colleges of repute such as IIT's, NIT, and other renowned Universities are acting as participating
+      institutes. The project has evolved through structured phases — each aimed at strengthening its scope and impact.
+    </p>
+
+    <!-- ============================================================
+         PHASE CARDS GRID
+         Each card = one phase of the Virtual Labs project
+         ============================================================ -->
+    <div class="phases-grid">
+
+      <!-- ---- CARD 1: Pilot Phase ---- -->
+      <div class="phase-card">
+        <!-- Header: number circle + title -->
+        <div class="phase-card-header">
+          <div class="phase-number">1</div>
+          <div class="phase-title">Pilot Phase</div>
+        </div>
+        <!-- Year badge -->
+        <div class="phase-year">Started: April 2009</div>
+        <!-- Description text -->
+        <div class="phase-card-body">
+          The Pilot Phase of the Virtual Labs project started in <b>April 2009</b>. During this phase, approximately
+          <mark>twenty labs</mark> were developed as proof of concept to demonstrate the idea's feasibility.
+        </div>
+      </div>
+
+      <!-- ---- CARD 2: Main Phase (Phase I) ---- -->
+      <div class="phase-card">
+        <div class="phase-card-header">
+          <div class="phase-number">2</div>
+          <div class="phase-title">Main Phase (Phase I)</div>
+        </div>
+        <div class="phase-year">Started: April 2010</div>
+        <div class="phase-card-body">
+          The Main Phase started in <b>April 2010.</b> In this phase, approximately <mark>80+ Virtual Labs</mark> were
+          established and are being used by research scholars, students, and faculty across the country.
+        </div>
+      </div>
+
+      <!-- ---- CARD 3: Phase II ---- -->
+      <div class="phase-card">
+        <div class="phase-card-header">
+          <div class="phase-number">3</div>
+          <div class="phase-title">Phase II</div>
+        </div>
+        <div class="phase-year">Started: 2014</div>
+        <div class="phase-card-body">
+          Phase II started in <b>2014</b> with extensive <mark>outreach activities.</mark> Nodal Centers were
+          authorized, workshops were conducted at multiple locations, and content was migrated to
+          <mark>Amazon Web Services (AWS)</mark> for scalable and reliable access.
+        </div>
+      </div>
+
+      <!-- ---- CARD 4: Phase III ---- -->
+      <div class="phase-card">
+        <div class="phase-card-header">
+          <div class="phase-number">4</div>
+          <div class="phase-title">Phase III</div>
+        </div>
+        <div class="phase-year">Started: 2018</div>
+        <div class="phase-card-body">
+          Phase III started in <b>2018</b>, incorporating approximately <mark>250 new experiments</mark> and
+          establishing around <mark>25 new labs.</mark> Overall, around <mark>120 web-enabled</mark> Virtual Labs were
+          established. During the COVID-19 lockdown, these labs proved especially significant.
+        </div>
+      </div>
+
+      <!-- ---- CARD 5: Phase III Extended (spans full width) ---- -->
+      <div class="phase-card full-width">
+        <div class="phase-card-header">
+          <div class="phase-number">5</div>
+          <div class="phase-title">Phase III Extended</div>
+        </div>
+        <div class="phase-year">Started: 2022</div>
+        <div class="phase-card-body">
+          The extended Phase III, initiated in <b>2022</b>, significantly expanded the Virtual Labs with
+          <mark>1,190 new experiments</mark> and <mark>119 new labs,</mark> making it the largest expansion phase
+          in the project's history.
+        </div>
+      </div>
+
+    </div>
+    <!-- END of phases-grid -->
+
+  </div>
+  <!-- END of page-wrapper -->
+</body>
+</html>
